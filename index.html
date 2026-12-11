@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمون آنلاین ریاضی | دکتر سعید رازورز</title>
+<meta name="description" content="آزمون آنلاین ریاضی معادله یک مجهولی — دکتر سعید رازورز">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css">
+<style>
+:root{
+  --bg:#f3f9f5; --fg:#22332b; --card:#fff; --primary:#1f9d62; --primary-fg:#fff;
+  --secondary:#e6f4ec; --secondary-fg:#2f6b52; --muted-fg:#5d7a6c;
+  --accent:#fbf0d8; --accent-fg:#7a5a2a; --destructive:#d5462f;
+  --sun:#f5d76e; --border:#dcebe1; --input:#cfe3d8; --success:#26a468;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;line-height:1.7}
+header{background:var(--card);border-bottom:1px solid var(--border)}
+.bar{max-width:52rem;margin:0 auto;display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem}
+.logo{height:3.5rem;width:auto;flex:0 0 auto}
+.bar .t{font-weight:700;color:var(--primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .s{font-size:.85rem;color:var(--muted-fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar a{margin-inline-start:auto;flex:0 0 auto;background:var(--secondary);color:var(--secondary-fg);
+  border-radius:999px;padding:.35rem .9rem;font-size:.85rem;text-decoration:none;cursor:pointer;border:0;
+  font-family:inherit}
+main{max-width:52rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+.card{background:var(--card);border-radius:1.5rem;padding:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:1rem}
+.hero{background:var(--accent);color:var(--accent-fg);text-align:center;border-radius:1.5rem;padding:1.5rem;margin-bottom:1.5rem}
+.hero h1{margin:0;font-size:1.4rem}
+.hero p{margin:.5rem 0 0}
+label{display:block;margin-bottom:.9rem}
+label span{display:block;font-weight:600;margin-bottom:.3rem}
+input{width:100%;border:1px solid var(--input);background:#fff;border-radius:.75rem;
+  padding:.75rem 1rem;font:inherit;color:inherit;outline:none}
+input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(31,157,98,.18)}
+button.go{width:100%;background:var(--primary);color:var(--primary-fg);border:0;border-radius:.75rem;
+  padding:.85rem;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+button.go:disabled{opacity:.5;cursor:not-allowed}
+button.ghost{background:var(--secondary);color:var(--secondary-fg);border:0;border-radius:.75rem;
+  padding:.55rem 1.1rem;font:inherit;cursor:pointer}
+button.ghost.danger{background:#fbe9e6;color:var(--destructive)}
+.qhead{font-weight:700;margin:0 0 1rem;display:flex;align-items:center;gap:.6rem}
+.num{display:inline-flex;align-items:center;justify-content:center;width:1.8rem;height:1.8rem;flex:0 0 auto;
+  border-radius:999px;background:var(--secondary);color:var(--secondary-fg);font-size:.9rem}
+.opts{display:grid;gap:.5rem;grid-template-columns:1fr}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;align-items:center;gap:.5rem;border:2px solid var(--border);background:#fff;
+  border-radius:.75rem;padding:.7rem .9rem;font:inherit;text-align:start;cursor:pointer;color:inherit}
+.opt.sel{border-color:var(--primary);background:var(--secondary)}
+.opt .mk{width:1.25rem;flex:0 0 auto;text-align:center;color:var(--muted-fg)}
+.opt.sel .mk{color:var(--primary);font-weight:700}
+.opt .val{unicode-bidi:isolate;direction:ltr}
+.opt.right{border-color:var(--success);background:#eaf7ef}
+.opt.wrong{border-color:var(--destructive);background:#fdecea}
+.opt[disabled]{cursor:default}
+.top{background:var(--accent);color:var(--accent-fg);border-radius:1rem;padding:.7rem 1.1rem;margin-bottom:1rem}
+.score{text-align:center}
+.score .big{font-size:3rem;font-weight:800;color:var(--primary);margin:0}
+.score .of{font-size:1.1rem;color:var(--muted-fg);font-weight:400}
+.score .cnt{color:var(--muted-fg)}
+.hr{height:1px;background:var(--border);margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:.5rem .4rem;border-bottom:1px solid var(--border);text-align:start}
+th{color:var(--muted-fg);font-weight:600;font-size:.85rem}
+.tag{display:inline-block;border-radius:999px;padding:0 .6rem;font-size:.8rem;background:var(--secondary);color:var(--secondary-fg)}
+.tag.ok{background:#eaf7ef;color:var(--success)}
+.tag.no{background:#fdecea;color:var(--destructive)}
+.err{color:var(--destructive);margin:.5rem 0 0}
+.muted{color:var(--muted-fg);font-size:.9rem}
+.center{text-align:center}
+.stack{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+details{margin-top:.6rem}
+summary{cursor:pointer;color:var(--secondary-fg)}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted-fg);margin-bottom:.6rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <img class="logo" alt="لوگوی موسسه آموزش عالی آفاق" src="data:image/png;base64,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">
+    <div style="min-width:0">
+      <div class="t">آزمون آنلاین ریاضی</div>
+      <div class="s">دبیر: دکتر سعید رازورز</div>
+    </div>
+    <a id="nav-admin">پنل معلم</a>
+  </div>
+</header>
+
+<main>
+  <!-- ورود دانش‌آموز -->
+  <section id="s-login">
+    <div class="hero">
+      <h1>سلام! خوش آمدی 🌱</h1>
+      <p>برای شروع آزمون، مشخصاتت را وارد کن.</p>
+    </div>
+    <form class="card" id="frm">
+      <label><span>نام</span><input id="f-first" maxlength="60" autocomplete="off"></label>
+      <label><span>نام خانوادگی</span><input id="f-last" maxlength="60" autocomplete="off"></label>
+      <label><span>کلاس</span><input id="f-cls" maxlength="40" placeholder="مثلاً هفتم ۲" autocomplete="off"></label>
+      <button class="go" id="btn-start" type="submit" disabled>شروع آزمون</button>
+    </form>
+  </section>
+
+  <!-- آزمون -->
+  <section id="s-exam" hidden>
+    <div class="top" id="exam-top"></div>
+    <div id="exam-list"></div>
+    <p class="err" id="exam-err" hidden></p>
+    <button class="go" id="btn-submit">ثبت آزمون</button>
+  </section>
+
+  <!-- نتیجه -->
+  <section id="s-result" hidden>
+    <div class="card score">
+      <h1 style="margin:0;font-size:1.4rem">آزمون ثبت شد!</h1>
+      <p class="muted" id="res-name"></p>
+      <p class="big"><span id="res-score"></span> <span class="of">از ۲۰</span></p>
+      <p class="cnt" id="res-count"></p>
+      <div class="stack">
+        <button class="ghost" id="btn-review">مشاهده پاسخ‌ها</button>
+        <button class="ghost" id="btn-again">بازگشت</button>
+      </div>
+    </div>
+    <div id="res-review" hidden></div>
+  </section>
+
+  <!-- پنل معلم -->
+  <section id="s-admin" hidden>
+    <div class="card" id="admin-login">
+      <h2 style="margin:0 0 .6rem;font-size:1.15rem">ورود معلم</h2>
+      <label><span>رمز عبور</span><input id="f-pass" type="password" inputmode="numeric" autocomplete="off"></label>
+      <button class="go" id="btn-pass">ورود</button>
+      <p class="err" id="pass-err" hidden>رمز عبور درست نیست.</p>
+    </div>
+    <div id="admin-panel" hidden>
+      <div class="card">
+        <div class="legend">
+          <span>تعداد شرکت‌کننده‌ها: <b id="a-count"></b></span>
+          <span>میانگین نمرات: <b id="a-avg"></b></span>
+          <span>بیشترین نمره: <b id="a-max"></b></span>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>نام</th><th>کلاس</th><th>نمره از ۲۰</th><th>درست</th><th>زمان</th></tr></thead>
+            <tbody id="a-rows"></tbody>
+          </table>
+        </div>
+        <div class="stack" style="justify-content:flex-start">
+          <button class="ghost" id="btn-back-site">بازگشت به سایت</button>
+          <button class="ghost danger" id="btn-clear">پاک کردن نتایج</button>
+        </div>
+        <p class="muted">نتایج این فایل در همین دستگاه (همین مرورگر) نگه‌داری می‌شوند.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const QUESTIONS = [{"t": "معادله x + 5 = 12 را حل کنید.", "o": ["x = 5", "x = 7", "x = 17", "x = 6"], "c": 2}, {"t": "جواب معادله 3x = 18 چیست؟", "o": ["x = 6", "x = 15", "x = 3", "x = 54"], "c": 1}, {"t": "در معادله 2x − 4 = 10 مقدار x کدام است؟", "o": ["x = 3", "x = 5", "x = 7", "x = 14"], "c": 3}, {"t": "جواب معادله x/4 = 3 کدام است؟", "o": ["x = 7", "x = 1", "x = 0.75", "x = 12"], "c": 4}, {"t": "معادله 5x + 3 = 2x + 15 را حل کنید.", "o": ["x = 4", "x = 6", "x = 3", "x = 12"], "c": 1}, {"t": "جواب معادله 4(x − 2) = 12 چیست؟", "o": ["x = 3", "x = 5", "x = 1", "x = 4"], "c": 2}, {"t": "در معادله 7 − x = 2 مقدار x کدام است؟", "o": ["x = −5", "x = 9", "x = 5", "x = −9"], "c": 3}, {"t": "جواب معادله (x + 1)/3 = 4 کدام است؟", "o": ["x = 13", "x = 12", "x = 7", "x = 11"], "c": 4}];
+const TEACHER_PASSWORD = "2478";
+const STORE = "azmoon_riazi_results";
+const LABELS = ["الف","ب","ج","د"];
+const SCREENS = ["s-login","s-exam","s-result","s-admin"];
+
+let student = {first:"", last:"", cls:""};
+let answers = {};
+
+const $ = (id) => document.getElementById(id);
+const fa = (n) => Number(n).toLocaleString("fa-IR", {maximumFractionDigits: 2});
+const show = (id) => { SCREENS.forEach(s => { $(s).hidden = (s !== id); }); window.scrollTo(0,0); };
+const load = () => { try { return JSON.parse(localStorage.getItem(STORE) || "[]"); } catch (e) { return []; } };
+const save = (rows) => { try { localStorage.setItem(STORE, JSON.stringify(rows)); } catch (e) {} };
+
+/* ---------- ورود ---------- */
+function checkLogin(){
+  $("btn-start").disabled = !($("f-first").value.trim() && $("f-last").value.trim() && $("f-cls").value.trim());
+}
+["f-first","f-last","f-cls"].forEach(id => $(id).addEventListener("input", checkLogin));
+$("frm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  student = {first: $("f-first").value.trim(), last: $("f-last").value.trim(), cls: $("f-cls").value.trim()};
+  if (!student.first || !student.last || !student.cls) return;
+  answers = {};
+  renderExam();
+  show("s-exam");
+});
+
+/* ---------- آزمون ---------- */
+function renderExam(){
+  const done = Object.keys(answers).length;
+  $("exam-top").textContent = student.first + " " + student.last + " — کلاس " + student.cls +
+    " · پاسخ داده شده: " + fa(done) + " از " + fa(QUESTIONS.length);
+  const box = $("exam-list");
+  box.innerHTML = "";
+  QUESTIONS.forEach((q, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const head = document.createElement("p");
+    head.className = "qhead";
+    head.innerHTML = '<span class="num">' + fa(i + 1) + '</span><span></span>';
+    head.lastChild.textContent = q.t;
+    card.appendChild(head);
+    const grid = document.createElement("div");
+    grid.className = "opts";
+    q.o.forEach((opt, j) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt" + (answers[i] === j + 1 ? " sel" : "");
+      const mk = document.createElement("span");
+      mk.className = "mk";
+      mk.textContent = answers[i] === j + 1 ? "✓" : LABELS[j];
+      const val = document.createElement("span");
+      val.className = "val";
+      val.textContent = opt;
+      b.appendChild(mk); b.appendChild(val);
+      b.addEventListener("click", () => { answers[i] = j + 1; renderExam(); });
+      grid.appendChild(b);
+    });
+    card.appendChild(grid);
+    box.appendChild(card);
+  });
+}
+
+$("btn-submit").addEventListener("click", () => {
+  const missing = QUESTIONS.length - Object.keys(answers).length;
+  if (missing > 0 && !confirm("به " + fa(missing) + " سوال پاسخ نداده‌ای. آزمون ثبت شود؟")) return;
+  const correct = QUESTIONS.filter((q, i) => answers[i] === q.c).length;
+  const score = Math.round(correct / QUESTIONS.length * 20 * 100) / 100;
+  const rec = {
+    first: student.first, last: student.last, cls: student.cls,
+    answers: QUESTIONS.map((q, i) => answers[i] || null),
+    correct: correct, total: QUESTIONS.length, score: score, at: new Date().toISOString()
+  };
+  const rows = load(); rows.push(rec); save(rows);
+  renderResult(rec);
+  show("s-result");
+});
+
+/* ---------- نتیجه ---------- */
+function reviewHTML(rec){
+  return QUESTIONS.map((q, i) => {
+    const picked = rec.answers[i];
+    const head = '<p class="qhead"><span class="num">' + fa(i + 1) + '</span><span></span></p>';
+    const grid = q.o.map((opt, j) => {
+      const n = j + 1;
+      let cls = "opt";
+      if (n === q.c) cls += " right";
+      else if (n === picked) cls += " wrong";
+      const mk = n === q.c ? "✓" : (n === picked ? "✗" : LABELS[j]);
+      return '<button type="button" class="' + cls + '" disabled><span class="mk">' + mk +
+             '</span><span class="val"></span></button>';
+    }).join("");
+    return '<div class="card">' + head + '<div class="opts">' + grid + '</div></div>';
+  }).join("");
+}
+
+function renderResult(rec){
+  $("res-name").textContent = rec.first + " " + rec.last + " عزیز، آفرین بر تلاشت 🌟";
+  $("res-score").textContent = fa(rec.score);
+  $("res-count").textContent = fa(rec.correct) + " پاسخ درست از " + fa(rec.total) + " سوال";
+  $("res-review").hidden = true;
+  $("res-review").innerHTML = reviewHTML(rec);
+}
+
+$("btn-review").addEventListener("click", () => {
+  const r = $("res-review");
+  r.hidden = !r.hidden;
+  $("btn-review").textContent = r.hidden ? "مشاهده پاسخ‌ها" : "بستن پاسخ‌ها";
+});
+$("btn-again").addEventListener("click", () => { $("frm").reset(); checkLogin(); show("s-login"); });
+
+/* ---------- پنل معلم ---------- */
+$("nav-admin").addEventListener("click", () => {
+  if (!$("admin-panel").hidden) renderAdmin();
+  show("s-admin");
+});
+$("btn-back-site").addEventListener("click", () => { show("s-login"); });
+$("btn-pass").addEventListener("click", () => {
+  if ($("f-pass").value !== TEACHER_PASSWORD) { $("pass-err").hidden = false; return; }
+  $("pass-err").hidden = true;
+  $("admin-login").hidden = true;
+  $("admin-panel").hidden = false;
+  renderAdmin();
+});
+$("f-pass").addEventListener("keydown", (e) => { if (e.key === "Enter") $("btn-pass").click(); });
+
+function renderAdmin(){
+  const rows = load();
+  $("a-count").textContent = fa(rows.length);
+  $("a-avg").textContent = rows.length ? fa(Math.round(rows.reduce((s, r) => s + r.score, 0) / rows.length * 100) / 100) : "—";
+  $("a-max").textContent = rows.length ? fa(Math.max.apply(null, rows.map(r => r.score))) : "—";
+  const body = $("a-rows");
+  body.innerHTML = "";
+  rows.slice().reverse().forEach((r) => {
+    const tr = document.createElement("tr");
+    const time = new Date(r.at).toLocaleString("fa-IR", {dateStyle:"short", timeStyle:"short"});
+    tr.innerHTML = "<td></td><td></td><td><b></b></td><td></td><td class='muted'></td>";
+    tr.children[0].textContent = r.first + " " + r.last;
+    tr.children[1].textContent = r.cls;
+    tr.children[2].firstChild.textContent = fa(r.score);
+    tr.children[3].textContent = fa(r.correct) + " / " + fa(r.total);
+    tr.children[4].textContent = time;
+    body.appendChild(tr);
+    const dt = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 5;
+    const det = document.createElement("details");
+    const sum = document.createElement("summary");
+    sum.textContent = "پاسخ‌های این دانش‌آموز";
+    det.appendChild(sum);
+    const box = document.createElement("div");
+    box.innerHTML = reviewHTML(r);
+    det.appendChild(box);
+    td.appendChild(det);
+    dt.appendChild(td);
+    body.appendChild(dt);
+  });
+}
+
+$("btn-clear").addEventListener("click", () => {
+  if (!confirm("همه نتایج ذخیره‌شده در این دستگاه پاک شود؟")) return;
+  save([]);
+  renderAdmin();
+});
+
+checkLogin();
+</script>
+</body>
+</html>
